@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" role="img" aria-label="cow-db-branch terminal preview">
+  <rect width="880" height="280" rx="12" fill="#ffffff"/>
+  <rect x="16" y="16" width="848" height="248" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <!-- Window Header -->
+  <line x1="16" y1="52" x2="864" y2="52" stroke="#d0d7de" stroke-width="1"/>
+  <circle cx="38" cy="34" r="5.5" fill="#cf222e"/>
+  <circle cx="56" cy="34" r="5.5" fill="#9a6700"/>
+  <circle cx="74" cy="34" r="5.5" fill="#1a7f37"/>
+  <text x="96" y="38" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">cow-db-branch list &amp;&amp; cow-db-branch diff main feat-migrations</text>
+  <rect x="744" y="23" width="104" height="22" rx="11" fill="#1a7f37" fill-opacity="0.1" stroke="#1a7f37" stroke-width="1"/>
+  <text x="796" y="38" text-anchor="middle" fill="#1a7f37" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="600">APFS / REFLINK</text>
+
+  <!-- Branch List -->
+  <text x="36" y="76" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">BRANCH            PARENT   STRATEGY      SIZE      SHA-256    STATUS</text>
+
+  <rect x="36" y="86" width="808" height="26" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-width="0.8"/>
+  <text x="46" y="103" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">* main</text>
+  <text x="166" y="103" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">-</text>
+  <text x="232" y="103" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">apfs_clone</text>
+  <text x="334" y="103" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">48.2 MB</text>
+  <text x="412" y="103" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">9f86d081</text>
+  <text x="498" y="103" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">active (./app.db)</text>
+
+  <rect x="36" y="116" width="808" height="26" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-width="0.8"/>
+  <text x="46" y="133" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">  feat-migrations</text>
+  <text x="166" y="133" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">main</text>
+  <text x="232" y="133" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">apfs_clone</text>
+  <text x="334" y="133" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">0 B delta</text>
+  <text x="412" y="133" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">4b21c7e0</text>
+  <text x="498" y="133" fill="#9a6700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">+2 tables, +140 rows (0.8 ms)</text>
+
+  <rect x="36" y="146" width="808" height="26" rx="4" fill="#ffffff" stroke="#d0d7de" stroke-width="0.8"/>
+  <text x="46" y="163" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">  dev-lite</text>
+  <text x="166" y="163" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">main</text>
+  <text x="232" y="163" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">subset(100)</text>
+  <text x="334" y="163" fill="#1f2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">1.4 MB</text>
+  <text x="412" y="163" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">3c91a4b2</text>
+  <text x="498" y="163" fill="#656d76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">capped at 100 rows/table</text>
+
+  <!-- Diff & Rollback Footer -->
+  <rect x="36" y="186" width="808" height="60" rx="6" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <text x="52" y="208" fill="#0969da" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">$ cow-db-branch rollback main</text>
+  <text x="52" y="230" fill="#1a7f37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">Cleaned stale -wal/-shm sidecars | Restored ./app.db -&gt; main (9f86d081) in 0.7 ms</text>
+</svg>

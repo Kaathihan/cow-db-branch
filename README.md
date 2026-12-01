@@ -1,6 +1,15 @@
 # cow-db-branch
 
+[![CI](https://github.com/Kaathihan/cow-db-branch/actions/workflows/ci.yml/badge.svg)](https://github.com/Kaathihan/cow-db-branch/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Kaathihan/cow-db-branch/actions/workflows/codeql.yml/badge.svg)](https://github.com/Kaathihan/cow-db-branch/actions/workflows/codeql.yml)
+
 Zero-Config Copy-on-Write (CoW) Local Database Branching CLI for SQLite, DuckDB, and file-backed databases.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img alt="cow-db-branch terminal preview" src="assets/hero-dark.svg" width="880">
+</picture>
 
 `cow-db-branch` brings Git-like `branch`, `checkout`, `diff`, `rollback`, and `subset` workflows to local database files with **zero runtime dependencies** (Python 3.11+ standard library only) and millisecond-scale filesystem clones.
 
@@ -82,6 +91,23 @@ cow-db-branch rollback main
 | `cow-db-branch subset <src> <dst> --limit 100` | Create a lightweight subsetted SQLite branch |
 
 All commands accept `--store-dir <dir>` and `--json`.
+
+## Field Use Cases
+
+### 1. Safe Schema Migration Testing & Instant Rollback
+- **Scenario**: Testing a destructive SQLite or DuckDB schema migration locally where a failed `ALTER TABLE` would otherwise corrupt your seed database.
+- **Command**: `cow-db-branch branch feat-migrations --from main && cow-db-branch checkout feat-migrations` (followed by `cow-db-branch rollback main` if needed)
+- **Outcome**: Clones the database in milliseconds using APFS `cp -c` or Linux `cp --reflink=always` with zero extra disk blocks, and cleans stale `-wal`/`-shm` sidecars on rollback.
+
+### 2. Creating Lightweight Dev/CI Seed Branches from Large Local DBs
+- **Scenario**: A multi-hundred-MB local SQLite analytics database is too heavy for fast integration test suites or sharing with teammates.
+- **Command**: `cow-db-branch subset main dev-lite --limit 100`
+- **Outcome**: Generates a compact `dev-lite` branch that preserves all tables, indexes, views, and triggers while capping every table at 100 rows.
+
+### 3. Auditing Schema & Row Drift Across Agent or Test Runs
+- **Scenario**: An AI agent or test harness mutates `./app.db`, and you need a quick diff of which tables and row counts changed compared to `main`.
+- **Command**: `cow-db-branch diff main @active --json`
+- **Outcome**: Outputs a structured table-by-table schema and row-count diff between the `main` snapshot and the live active database.
 
 ## Development & Testing
 
