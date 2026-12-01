@@ -56,6 +56,7 @@ def test_clone_file_cp_failure_falls_back_cleanly(
     def fake_run_cp(_args: list[str]) -> tuple[bool, str | None]:
         return False, "cross-device link not supported"
 
+    monkeypatch.setattr("cow_db_branch.cow.sys.platform", "linux")
     monkeypatch.setattr("cow_db_branch.cow._run_cp", fake_run_cp)
     result = clone_file(src, dst)
 
