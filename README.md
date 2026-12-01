@@ -109,6 +109,18 @@ All commands accept `--store-dir <dir>` and `--json`.
 - **Command**: `cow-db-branch diff main @active --json`
 - **Outcome**: Outputs a structured table-by-table schema and row-count diff between the `main` snapshot and the live active database.
 
+## Runnable Examples
+
+Self-contained demo scripts and sample outputs are available in [`examples/`](examples/):
+
+- [`examples/demo.sh`](examples/demo.sh) — macOS/Linux bash script that creates a sample SQLite database in a temporary directory and runs `init`, `branch`, `subset`, `diff`, and `list`.
+- [`examples/demo.ps1`](examples/demo.ps1) — Windows PowerShell equivalent.
+- [`examples/sample-session.md`](examples/sample-session.md) — Sample CLI session output.
+
+```bash
+./examples/demo.sh
+```
+
 ## Development & Testing
 
 ```bash
